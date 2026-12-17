@@ -59,7 +59,7 @@ SOFTWARE.
 <script>
 (()=>{
 'use strict';
-const packs={"p061":[["7d7df233a15af337dc.bin",3145756],["805a7af4a06c9f4ace.bin",3145756],["e558bcb9124be09b43.bin",3145756],["5fea61cfddf9806ee5.bin",3145756],["63363c902cac82061e.bin",3145756],["d865132c4acba0d44f.bin",3145756],["e9807420a1b48b050c.bin",3145756],["8a1d6b4d5053e65b6c.bin",3145756],["2a8807a7fe045272dd.bin",2448217]],"p002":[["c345a93587d58901fc.bin",169671]],"p005":[["2a1fd94ddc934a760d.bin",138920]],"p006":[["c0740497eaa7d5bae8.bin",203323]],"p008":[["1c8d531aec347ea648.bin",185108]],"p009":[["1899e68dc30109c9c6.bin",243078]],"p032":[["7be65001a53f7f5142.bin",193960]],"p034":[["ae01559b4d6703f37a.bin",192320]],"p036":[["322d92a1c34cffc181.bin",239902]],"p039":[["958ad533f241479514.bin",253604]],"p044":[["7022198f8c3883c931.bin",192148]],"defense":[["490eaaec220377611f.bin",2117416]],"armory":[["7e39170ccf7614ecd9.bin",3145756],["27a6684171920c0585.bin",3145756],["0f45b4d96347df4c54.bin",1533576]],"gmonster":[["d1606088700feb0ab7.bin",3145756],["c805ed4b5fe950f7be.bin",3145756],["12df0b0a56f07dff41.bin",1487938]],"ghero":[["f327347ecdbe2ed092.bin",1730508]],"gbomb":[["67a55e1cf0fae6ff02.bin",92007]],"gballoon":[["fca305c5d19831fec0.bin",1189567]],"gmob103":[["ef1c28ce2f55bcb363.bin",3145756],["9bb462a15f4ad711ae.bin",2614173]],"a18":[["f61c5589966e266511.bin",884284]],"a19":[["ace4ced129df732236.bin",405761]],"a20":[["8dfbfeaa2d43977f7d.bin",325648]],"a21":[["8d1989d8ff6dbec9d2.bin",2896729]],"a22":[["d93aeb9ac61ba30083.bin",3064279]],"a23":[["92dd36fb15aae25391.bin",2548823]],"a24":[["ada611f338ef096773.bin",2095895]],"a25":[["32d5e4cfe73bc65e7e.bin",394389]],"a26":[["7c0eb4626e498ab2bd.bin",2711530]],"a27":[["63b3110c5566a9ac75.bin",2920338]],"a28":[["e2aaa267bf4d6e8166.bin",3145756],["205a9976f088e03c04.bin",791405]],"core":[["d6a3c0430717547b4f.bin",3145756],["b13e85efee72d0adfc.bin",3145756],["b2933ba7a634ca3177.bin",1992131]]},first=["p061", "gmonster", "ghero", "gbomb", "gballoon", "a18", "a19", "a20", "a21", "a22", "a23", "a24", "a25", "a26", "a27", "a28", "core"],el=id=>document.getElementById('deck-'+id);
+const packs={"p061":[["7d7df233a15af337dc.bin",3145756],["805a7af4a06c9f4ace.bin",3145756],["e558bcb9124be09b43.bin",3145756],["5fea61cfddf9806ee5.bin",3145756],["63363c902cac82061e.bin",3145756],["d865132c4acba0d44f.bin",3145756],["e9807420a1b48b050c.bin",3145756],["8a1d6b4d5053e65b6c.bin",3145756],["2a8807a7fe045272dd.bin",2448217]],"p002":[["c345a93587d58901fc.bin",169671]],"p005":[["2a1fd94ddc934a760d.bin",138920]],"p006":[["c0740497eaa7d5bae8.bin",203323]],"p008":[["1c8d531aec347ea648.bin",185108]],"p009":[["1899e68dc30109c9c6.bin",243078]],"p032":[["7be65001a53f7f5142.bin",193960]],"p034":[["ae01559b4d6703f37a.bin",192320]],"p036":[["322d92a1c34cffc181.bin",239902]],"p039":[["958ad533f241479514.bin",253604]],"p044":[["7022198f8c3883c931.bin",192148]],"defense":[["490eaaec220377611f.bin",2117416]],"armory":[["7e39170ccf7614ecd9.bin",3145756],["27a6684171920c0585.bin",3145756],["0f45b4d96347df4c54.bin",1533576]],"gmonster":[["d1606088700feb0ab7.bin",3145756],["c805ed4b5fe950f7be.bin",3145756],["12df0b0a56f07dff41.bin",1487938]],"ghero":[["f327347ecdbe2ed092.bin",1730508]],"gbomb":[["67a55e1cf0fae6ff02.bin",92007]],"gballoon":[["fca305c5d19831fec0.bin",1189567]],"gmob103":[["ef1c28ce2f55bcb363.bin",3145756],["9bb462a15f4ad711ae.bin",2614173]],"a18":[["f61c5589966e266511.bin",884284]],"a19":[["ace4ced129df732236.bin",405761]],"a20":[["8dfbfeaa2d43977f7d.bin",325648]],"a21":[["8d1989d8ff6dbec9d2.bin",2896729]],"a22":[["d93aeb9ac61ba30083.bin",3064279]],"a23":[["92dd36fb15aae25391.bin",2548823]],"a24":[["ada611f338ef096773.bin",2095895]],"a25":[["32d5e4cfe73bc65e7e.bin",394389]],"a26":[["7c0eb4626e498ab2bd.bin",2711530]],"a27":[["63b3110c5566a9ac75.bin",2920338]],"a28":[["e2aaa267bf4d6e8166.bin",3145756],["205a9976f088e03c04.bin",791405]],"core":[["cc848c4424420fd65e.bin",3145756],["4b8bbc418536f74d83.bin",3145756],["8da63a7627cec67db9.bin",1992424]]},first=["p061", "gmonster", "ghero", "gbomb", "gballoon", "a18", "a19", "a20", "a21", "a22", "a23", "a24", "a25", "a26", "a27", "a28", "core"],el=id=>document.getElementById('deck-'+id);
 const total=first.flatMap(k=>packs[k]).reduce((n,row)=>n+row[1],0),bank=new Map(),pending=new Map(),decoder=new TextDecoder();
 const hint=document.createElement('div');hint.id='deck-hint';let finished=false,failed=false,loaded=0,lastPercent=-1,cryptoKey,armed=null;
 function stage(s,p){if(failed||finished)return;el('msg').textContent=s;el('meter').firstChild.style.width=p+'%';el('value').textContent=p+'%';}
@@ -154,13 +154,15 @@ const display061=(()=>{
  const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
  const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
  const method=root.requestFullscreen||root.webkitRequestFullscreen;
+ let reason='';
  let tried=false,busy=false,locked=false;
  const mobile=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
  const change=()=>{
    const control=document.getElementById('full');
    if(control){
-    control.title=full()?'退出全屏':'全屏';
-    control.setAttribute('aria-label',control.title);
+    const label=full()?'退出全屏':'全屏';
+    control.title=label+(!full()&&reason?' · '+reason:'');
+    control.setAttribute('aria-label',label);
    }
    if(!full()&&locked){
     try{screen.orientation?.unlock?.()}catch{}
@@ -169,16 +171,23 @@ const display061=(()=>{
  };
  async function enter(){
    if(full()||standalone())return true;
-   if(busy||!method)return false;
+   if(busy)return false;
+   if(!method){reason='请用系统浏览器打开';change();return false}
    busy=true;
    try{
-     if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
-     else await root.webkitRequestFullscreen();
+     reason='';
+     const target=document.documentElement;
+     if(target.requestFullscreen)await target.requestFullscreen();
+     else await target.webkitRequestFullscreen();
      if(mobile()&&screen.orientation?.lock&&full()){
       try{await screen.orientation.lock('landscape');locked=true}catch{}
      }
      return true;
-   }catch{return false}
+   }catch(e){
+     reason=document.fullscreenEnabled===false?'浏览器未开放全屏权限':'请在系统浏览器中点按全屏';
+     console.warn('Fullscreen unavailable',e.name,e.message);
+     return false;
+   }
    finally{busy=false;change()}
  }
  async function toggle(){
@@ -191,15 +200,15 @@ const display061=(()=>{
  function auto(e){
    if(tried||!e.isTrusted||e.target?.closest?.('#topstrip,#deck-retry,#labPanel,#entry')||document.hidden)return;
    if(e.type==='keydown'&&(!/^(Key[WASDCQJRTL]|Digit[0-2]|Space|ShiftLeft|ShiftRight|Arrow\w+)$/.test(e.code)||e.ctrlKey||e.metaKey||e.altKey))return;
-   if(e.type==='pointerup'&&(e.button!==0||e.isPrimary===false))return;
-   if(navigator.userActivation&&!navigator.userActivation.isActive&&!full())return;
+   if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+   if(e.type.startsWith('pointer')&&(e.button!==0||e.isPrimary===false))return;
    tried=true;
    enter();
  }
  function init(){
    if(full()||standalone()){tried=true;return}
-   if(!method)return;
-   for(const ev of ['pointerup','click','keydown'])window.addEventListener(ev,auto,{capture:true,passive:true});
+   if(!method){reason='请用系统浏览器打开';return}
+   for(const ev of ['pointerdown','pointerup','click','keydown'])window.addEventListener(ev,auto,true);
    for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,change);
    if(navigator.userActivation?.isActive)enter().then(ok=>{if(ok)tried=true});
  }
