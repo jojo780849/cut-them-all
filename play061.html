@@ -4,7 +4,9 @@
 <meta name="theme-color" content="#081619"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="icon" href="data:,"><title>芯室危机 · 电容水母</title>
 <style>
-html,body{margin:0;background:#071519}
+html,body{margin:0;background:#071519;height:100%;width:100%;overscroll-behavior:none;overflow:hidden}
+@supports(height:100dvh){html,body{height:100dvh}}
+html:fullscreen{width:100%;height:100%;background:#071519}
 #deck-loader{font:16px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;position:fixed;inset:0;z-index:2147483645;background:radial-gradient(ellipse at 52% 95%,#173c3c 0,transparent 58%),radial-gradient(ellipse at 0% 0%,#124142 0,transparent 60%),#061519;color:#f1fff9;display:flex;align-items:center;justify-content:center;user-select:none;padding:20px;isolation:isolate}
 #deck-loader::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:radial-gradient(#8adacf 1px,transparent 1px);background-size:20px 20px;mask-image:linear-gradient(90deg,black,transparent 42%,transparent 58%,black)}
 #deck-loader .deckbox{width:min(480px,86vw);text-align:center}
@@ -57,7 +59,7 @@ SOFTWARE.
 <script>
 (()=>{
 'use strict';
-const packs={"p061":[["7d7df233a15af337dc.bin",3145756],["805a7af4a06c9f4ace.bin",3145756],["e558bcb9124be09b43.bin",3145756],["5fea61cfddf9806ee5.bin",3145756],["63363c902cac82061e.bin",3145756],["d865132c4acba0d44f.bin",3145756],["e9807420a1b48b050c.bin",3145756],["8a1d6b4d5053e65b6c.bin",3145756],["2a8807a7fe045272dd.bin",2448217]],"p002":[["c345a93587d58901fc.bin",169671]],"p005":[["2a1fd94ddc934a760d.bin",138920]],"p006":[["c0740497eaa7d5bae8.bin",203323]],"p008":[["1c8d531aec347ea648.bin",185108]],"p009":[["1899e68dc30109c9c6.bin",243078]],"p032":[["7be65001a53f7f5142.bin",193960]],"p034":[["ae01559b4d6703f37a.bin",192320]],"p036":[["322d92a1c34cffc181.bin",239902]],"p039":[["958ad533f241479514.bin",253604]],"p044":[["7022198f8c3883c931.bin",192148]],"defense":[["490eaaec220377611f.bin",2117416]],"armory":[["7e39170ccf7614ecd9.bin",3145756],["27a6684171920c0585.bin",3145756],["0f45b4d96347df4c54.bin",1533576]],"gmonster":[["d1606088700feb0ab7.bin",3145756],["c805ed4b5fe950f7be.bin",3145756],["12df0b0a56f07dff41.bin",1487938]],"ghero":[["f327347ecdbe2ed092.bin",1730508]],"gbomb":[["67a55e1cf0fae6ff02.bin",92007]],"gballoon":[["fca305c5d19831fec0.bin",1189567]],"gmob103":[["ef1c28ce2f55bcb363.bin",3145756],["9bb462a15f4ad711ae.bin",2614173]],"a18":[["f61c5589966e266511.bin",884284]],"a19":[["ace4ced129df732236.bin",405761]],"a20":[["8dfbfeaa2d43977f7d.bin",325648]],"a21":[["8d1989d8ff6dbec9d2.bin",2896729]],"a22":[["d93aeb9ac61ba30083.bin",3064279]],"a23":[["92dd36fb15aae25391.bin",2548823]],"a24":[["ada611f338ef096773.bin",2095895]],"a25":[["32d5e4cfe73bc65e7e.bin",394389]],"a26":[["7c0eb4626e498ab2bd.bin",2711530]],"a27":[["63b3110c5566a9ac75.bin",2920338]],"a28":[["e2aaa267bf4d6e8166.bin",3145756],["205a9976f088e03c04.bin",791405]],"core":[["d8e1f1914cfa93a576.bin",3145756],["9ad5b08ee7bec0781b.bin",3145756],["666ce93c30da25b399.bin",1990505]]},first=["p061", "gmonster", "ghero", "gbomb", "gballoon", "a18", "a19", "a20", "a21", "a22", "a23", "a24", "a25", "a26", "a27", "a28", "core"],el=id=>document.getElementById('deck-'+id);
+const packs={"p061":[["7d7df233a15af337dc.bin",3145756],["805a7af4a06c9f4ace.bin",3145756],["e558bcb9124be09b43.bin",3145756],["5fea61cfddf9806ee5.bin",3145756],["63363c902cac82061e.bin",3145756],["d865132c4acba0d44f.bin",3145756],["e9807420a1b48b050c.bin",3145756],["8a1d6b4d5053e65b6c.bin",3145756],["2a8807a7fe045272dd.bin",2448217]],"p002":[["c345a93587d58901fc.bin",169671]],"p005":[["2a1fd94ddc934a760d.bin",138920]],"p006":[["c0740497eaa7d5bae8.bin",203323]],"p008":[["1c8d531aec347ea648.bin",185108]],"p009":[["1899e68dc30109c9c6.bin",243078]],"p032":[["7be65001a53f7f5142.bin",193960]],"p034":[["ae01559b4d6703f37a.bin",192320]],"p036":[["322d92a1c34cffc181.bin",239902]],"p039":[["958ad533f241479514.bin",253604]],"p044":[["7022198f8c3883c931.bin",192148]],"defense":[["490eaaec220377611f.bin",2117416]],"armory":[["7e39170ccf7614ecd9.bin",3145756],["27a6684171920c0585.bin",3145756],["0f45b4d96347df4c54.bin",1533576]],"gmonster":[["d1606088700feb0ab7.bin",3145756],["c805ed4b5fe950f7be.bin",3145756],["12df0b0a56f07dff41.bin",1487938]],"ghero":[["f327347ecdbe2ed092.bin",1730508]],"gbomb":[["67a55e1cf0fae6ff02.bin",92007]],"gballoon":[["fca305c5d19831fec0.bin",1189567]],"gmob103":[["ef1c28ce2f55bcb363.bin",3145756],["9bb462a15f4ad711ae.bin",2614173]],"a18":[["f61c5589966e266511.bin",884284]],"a19":[["ace4ced129df732236.bin",405761]],"a20":[["8dfbfeaa2d43977f7d.bin",325648]],"a21":[["8d1989d8ff6dbec9d2.bin",2896729]],"a22":[["d93aeb9ac61ba30083.bin",3064279]],"a23":[["92dd36fb15aae25391.bin",2548823]],"a24":[["ada611f338ef096773.bin",2095895]],"a25":[["32d5e4cfe73bc65e7e.bin",394389]],"a26":[["7c0eb4626e498ab2bd.bin",2711530]],"a27":[["63b3110c5566a9ac75.bin",2920338]],"a28":[["e2aaa267bf4d6e8166.bin",3145756],["205a9976f088e03c04.bin",791405]],"core":[["d6a3c0430717547b4f.bin",3145756],["b13e85efee72d0adfc.bin",3145756],["b2933ba7a634ca3177.bin",1992131]]},first=["p061", "gmonster", "ghero", "gbomb", "gballoon", "a18", "a19", "a20", "a21", "a22", "a23", "a24", "a25", "a26", "a27", "a28", "core"],el=id=>document.getElementById('deck-'+id);
 const total=first.flatMap(k=>packs[k]).reduce((n,row)=>n+row[1],0),bank=new Map(),pending=new Map(),decoder=new TextDecoder();
 const hint=document.createElement('div');hint.id='deck-hint';let finished=false,failed=false,loaded=0,lastPercent=-1,cryptoKey,armed=null;
 function stage(s,p){if(failed||finished)return;el('msg').textContent=s;el('meter').firstChild.style.width=p+'%';el('value').textContent=p+'%';}
@@ -74,7 +76,10 @@ const raw='https://raw.githubusercontent.com/'+repo+'/'+revision+'/';
 const mirror='https://rawcdn.githack.com/'+repo+'/'+revision+'/';
 const remote=location.hostname.endsWith('.workers.dev')||location.hostname==='htmlpreview.github.io';
 function source(url,i){
- const list=remote?[raw,mirror,raw]:['',raw,''];
+ // Reuse the immutable URLs of already downloaded art and animation data.
+ const unchanged=!packs.core.some(p=>p[0]===url);
+ const stable=unchanged?'https://raw.githubusercontent.com/'+repo+'/077e606472918982e279d9e20da2c78c0b18b7a2/':raw;
+ const list=remote?[stable,mirror,raw]:['',raw,''];
  return list[i]+url;
 }
 async function get([url,n],preload){
@@ -142,14 +147,74 @@ function ready(touch){
  }
  el('loader').remove();
 }
-window.Deck={active:()=>false,stage,paint,fail,take,model,json,equipment,ready,dismissHint:()=>hint.remove()};
+// Request fullscreen within the first trusted action. Never require a splash
+// screen or re-enter fullscreen after the player has explicitly exited.
+const display061=(()=>{
+ const root=document.documentElement;
+ const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+ const method=root.requestFullscreen||root.webkitRequestFullscreen;
+ let tried=false,busy=false,locked=false;
+ const mobile=()=>navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
+ const change=()=>{
+   const control=document.getElementById('full');
+   if(control){
+    control.title=full()?'退出全屏':'全屏';
+    control.setAttribute('aria-label',control.title);
+   }
+   if(!full()&&locked){
+    try{screen.orientation?.unlock?.()}catch{}
+    locked=false;
+   }
+ };
+ async function enter(){
+   if(full()||standalone())return true;
+   if(busy||!method)return false;
+   busy=true;
+   try{
+     if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+     else await root.webkitRequestFullscreen();
+     if(mobile()&&screen.orientation?.lock&&full()){
+      try{await screen.orientation.lock('landscape');locked=true}catch{}
+     }
+     return true;
+   }catch{return false}
+   finally{busy=false;change()}
+ }
+ async function toggle(){
+   tried=true;
+   if(full()){
+     try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document);return true}catch{return false}
+   }
+   return enter();
+ }
+ function auto(e){
+   if(tried||!e.isTrusted||e.target?.closest?.('#topstrip,#deck-retry,#labPanel,#entry')||document.hidden)return;
+   if(e.type==='keydown'&&(!/^(Key[WASDCQJRTL]|Digit[0-2]|Space|ShiftLeft|ShiftRight|Arrow\w+)$/.test(e.code)||e.ctrlKey||e.metaKey||e.altKey))return;
+   if(e.type==='pointerup'&&(e.button!==0||e.isPrimary===false))return;
+   if(navigator.userActivation&&!navigator.userActivation.isActive&&!full())return;
+   tried=true;
+   enter();
+ }
+ function init(){
+   if(full()||standalone()){tried=true;return}
+   if(!method)return;
+   for(const ev of ['pointerup','click','keydown'])window.addEventListener(ev,auto,{capture:true,passive:true});
+   for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,change);
+   if(navigator.userActivation?.isActive)enter().then(ok=>{if(ok)tried=true});
+ }
+ return {init,change,toggle};
+})();
+
+window.Deck={display:display061,active:()=>false,stage,paint,fail,take,model,json,equipment,ready,dismissHint:()=>hint.remove()};
 window.addEventListener('error',e=>{if(!finished&&e.message&&e.message!=='ResizeObserver loop completed with undelivered notifications.'){console.error(e.message);fail('场景初始化失败，请在系统浏览器中重试。')}});
 async function start(){
  const secret=location.hash.slice(1).trim().replace(/\.touch$/,'');
  if(!/^[\w-]{22}$/.test(secret)){fail('请使用演示文稿中的完整链接或扫描二维码进入。',false);return}
  if(!window.crypto?.subtle){fail('请使用支持安全连接的浏览器打开试玩链接。',false);return}
+ display061.init();
  cryptoKey=await crypto.subtle.importKey('raw',Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- el('advice').textContent=touchScreen?'请横屏体验，左手移动，右手滑动视角':'WASD 移动　·　鼠标左键开火　·　空格跳跃';
+ el('advice').textContent=touchScreen?'横屏体验　·　轻触画面尝试全屏':'WASD 移动　·　左键开火　·　点击画面尝试全屏';
  progress(0);await load(first,true);
  stage('正在还原场景',92);await paint();
  const html=decoder.decode(await unzip(take('~core')));install(html);
