@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#081619"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:,"><title>芯室危机 · 电容水母</title>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="icon" href="data:,"><title>芯室危机 · 电容水母</title>
 <style>
 html,body{margin:0;background:#071519}
 #deck-loader{font:16px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;position:fixed;inset:0;z-index:2147483645;background:radial-gradient(ellipse at 52% 95%,#173c3c 0,transparent 58%),radial-gradient(ellipse at 0% 0%,#124142 0,transparent 60%),#061519;color:#f1fff9;display:flex;align-items:center;justify-content:center;user-select:none;padding:20px;isolation:isolate}
@@ -122,7 +122,9 @@ async function equipment(target){
  if(!armed)armed=json('armory').then(o=>{Object.assign(target.geo,o.geo);Object.assign(target.images,o.images)}).catch(e=>{armed=null;throw e});
  return armed
 }
+const touchScreen=location.hash.endsWith('.touch')||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
 function install(html){
+ if(touchScreen)html=html.replace("const touchMode=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;","const touchMode=true;");
  const d=new DOMParser().parseFromString(html,'text/html');
  document.body.className=d.body.className;
  const scripts=[...d.querySelectorAll('script:not([type])')];
@@ -133,18 +135,21 @@ function install(html){
 }
 function ready(touch){
  if(failed)return;finished=true;performance.mark('chiproom-playable');
- hint.textContent=touch?'左手移动　·　右手滑动视角　·　触控开战':'WASD 移动　·　左键开火　·　Esc 暂停';
- if(Deck.active())document.getElementById('airlock').append(hint);
+ hint.textContent=touch?'左手移动　·　右手转向　·　点按开火':'WASD 移动　·　左键开火　·　Esc 暂停';
+ if(Deck.active()){
+  document.getElementById('airlock').append(hint);
+  setTimeout(()=>{if(hint.isConnected){hint.style.transition='opacity .35s';hint.style.opacity='0';setTimeout(()=>hint.remove(),400)}},5000);
+ }
  el('loader').remove();
 }
 window.Deck={active:()=>false,stage,paint,fail,take,model,json,equipment,ready,dismissHint:()=>hint.remove()};
 window.addEventListener('error',e=>{if(!finished&&e.message&&e.message!=='ResizeObserver loop completed with undelivered notifications.'){console.error(e.message);fail('场景初始化失败，请在系统浏览器中重试。')}});
 async function start(){
- const secret=location.hash.slice(1).trim();
+ const secret=location.hash.slice(1).trim().replace(/\.touch$/,'');
  if(!/^[\w-]{22}$/.test(secret)){fail('请使用演示文稿中的完整链接或扫描二维码进入。',false);return}
  if(!window.crypto?.subtle){fail('请使用支持安全连接的浏览器打开试玩链接。',false);return}
  cryptoKey=await crypto.subtle.importKey('raw',Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- el('advice').textContent=(navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches)?'请横屏体验，左手移动，右手滑动视角':'WASD 移动　·　鼠标左键开火　·　空格跳跃';
+ el('advice').textContent=touchScreen?'请横屏体验，左手移动，右手滑动视角':'WASD 移动　·　鼠标左键开火　·　空格跳跃';
  progress(0);await load(first,true);
  stage('正在还原场景',92);await paint();
  const html=decoder.decode(await unzip(take('~core')));install(html);
